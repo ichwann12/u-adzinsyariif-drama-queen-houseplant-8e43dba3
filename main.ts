@@ -25,6 +25,11 @@ if (charCount < 1 || charCount > 140) {
 if (!/\S/.test(line)) {
   throw new Error("entry line must not be only white space");
 }
+// One line: the judge compares single lines of text, so an internal line
+// break would hand it two lines instead of one.
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("entry line must be a single line");
+}
 
 // Prefer the grader's writable output directory; the bot directory is
 // read-only in the grading sandbox and must never be written first.
